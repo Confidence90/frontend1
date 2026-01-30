@@ -162,10 +162,12 @@ const HeroSection = () => {
             {/* Boutons CTA */}
             <div className="flex flex-col xs:flex-row justify-center lg:justify-start gap-3 sm:gap-4 mb-8 sm:mb-12">
               <button 
-                onClick={() => navigate('/annonces')}
+                onClick={() => {
+  window.location.href = 'http://localhost:5175/login/';
+}}
                 className="bg-white text-blue-600 hover:bg-gray-100 px-4 sm:px-6 py-2.5 sm:py-3 rounded-md text-sm sm:text-base font-medium transition-colors whitespace-nowrap"
               >
-                Commencer à acheter
+                Accéder à mon espace vendeur
               </button>
               <button 
                 onClick={() => navigate('/publier')}

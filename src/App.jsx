@@ -9,6 +9,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements } from '@stripe/react-stripe-js';
+import React from 'react';
 
 const stripePromise = loadStripe('pk_test_51RGQ0tQPiTasEOUod0WgltXiSJ5jeLbiCN6xocqzjLWoJM3QuOfXZoSDiNZQlxdsIwdmjUvDMzXrBPO7AMPLfys500G6H0eUoW');
 
@@ -51,12 +52,20 @@ import VendorDashboard from "./pages/vendor/VendorDashboard";
 import VendorSetup from "./pages/vendor/VendorSetup";
 import PublishProduct from "./pages/vendor/PublishProduct";
 import ErrorBoundary from './components/ErrorBoundary';
+import { AuthProvider , useAuth} from './context/AuthContext';
+import { useAuthPersist } from './hooks/useAuthPersist';
 
 const queryClient = new QueryClient();
 
 function App() {
+    const { isAuthenticated, user } = useAuthPersist();
+  
+  React.useEffect(() => {
+    console.log('🔄 App.js - Auth state:', { isAuthenticated, user });
+  }, [isAuthenticated, user]);
 return (
-
+  <AuthProvider>
+    
 <QueryClientProvider client={queryClient}>
 <TooltipProvider>
 <Toaster />
@@ -176,7 +185,7 @@ pauseOnHover
 </div>
 </TooltipProvider>
 </QueryClientProvider>
-
+</AuthProvider>
 );
 }
 

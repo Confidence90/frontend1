@@ -1,18 +1,21 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect , useCallback} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { GoogleLogin } from '@react-oauth/google';
-import { FaEye, FaEyeSlash, FaCheck, FaShoppingBag, FaArrowRight, FaSpinner, FaStore, FaFacebookF, FaApple } from 'react-icons/fa';
-
+import { FaEye, FaEyeSlash, FaCheck, FaShoppingBag, FaArrowRight, FaSpinner, FaStore, FaFacebookF, FaGoogle } from 'react-icons/fa';
+import CustomGoogleButton from '../../components/CustomGoogleButton'; 
 // Import des services centralisés
 import { authService } from '../../services/apiService';
+
 
 const Signup = () => {
   const navigate = useNavigate();
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
   const facebookAppId = import.meta.env.VITE_FACEBOOK_APP_ID;
-  const appleClientId = import.meta.env.VITE_APPLE_CLIENT_ID;
   
+  // Ajoutez ces états avec les autres useStates :
+const [googleLoading, setGoogleLoading] = useState(false);
+const [facebookLoading, setFacebookLoading] = useState(false);
   const [touched, setTouched] = useState({});
   const [fieldErrors, setFieldErrors] = useState({});
   const [formData, setFormData] = useState({
@@ -27,6 +30,63 @@ const Signup = () => {
     is_seller: false,
   });
   
+// Remplacez handleGoogleSuccess par handleGoogleLogin :
+
+const handleGoogleLogin = useCallback(async (response) => {
+  if (!response || !response.credential) {
+    toast.error('Réponse Google invalide');
+    return;
+  }
+
+  try {
+    setGoogleLoading(true);
+    console.log('🎯 Début connexion Google depuis Signup...');
+    
+    // 1. Envoyer au backend
+    const res = await authService.loginWithGoogle({
+      id_token: response.credential
+    });
+    
+    if (res.data.access && res.data.refresh) {
+      // Stocker les tokens
+      localStorage.setItem('access_token', res.data.access);
+      localStorage.setItem('refresh_token', res.data.refresh);
+      
+      if (res.data.email) {
+        localStorage.setItem('email', res.data.email);
+      }
+
+      // 🔥 REDIRECTION INTELLIGENTE SELON LE RÔLE
+      if (res.data.role === 'seller' || res.data.is_seller) {
+        navigate('/vendor/dashboard');
+        toast.success(`Connexion Google réussie! Bienvenue dans votre espace vendeur`);
+      } else {
+        navigate('/');
+        toast.success(`Connexion Google réussie!`);
+      }
+    } else {
+      throw new Error('Réponse invalide du serveur');
+    }
+  } catch (err) {
+    console.error('❌ Erreur Google Sign-In:', err);
+    const errorMessage =
+      err.response?.data?.error ||
+      err.response?.data?.detail ||
+      'Échec de la connexion Google';
+    toast.error(errorMessage);
+    
+    // Si c'est une nouvelle inscription, rediriger vers l'inscription normale
+    if (err.response?.status === 404) {
+      toast.info('Compte non trouvé. Veuillez vous inscrire d\'abord.');
+      // Vous pourriez pré-remplir le formulaire avec les infos Google
+    }
+  } finally {
+    setGoogleLoading(false);
+  }
+}, [navigate]);
+
+
+
   const [isSellerRegistration, setIsSellerRegistration] = useState(false);
   const [showPassword, setShowPassword] = useState({
     password: false,
@@ -356,81 +416,69 @@ const Signup = () => {
     return !validateField(fieldName, value) && value.trim() !== '';
   };
 
-  const handleFacebookSuccess = async () => {
-    if (!window.FB) {
-      toast.error('SDK Facebook non chargé');
-      return;
-    }
-    
-    try {
-      // Lancer la connexion Facebook
-      window.FB.login(
-        async (response) => {
-          if (response.status === 'connected') {
-            const accessToken = response.authResponse.accessToken;
+// Mettez à jour handleFacebookSuccess :
+const handleFacebookSuccess = async () => {
+  if (!window.FB) {
+    toast.error('SDK Facebook non chargé');
+    return;
+  }
+  
+  try {
+    setFacebookLoading(true);
+    // Lancer la connexion Facebook
+    window.FB.login(
+      async (response) => {
+        if (response.status === 'connected') {
+          const accessToken = response.authResponse.accessToken;
+          
+          try {
+            const res = await authService.loginWithFacebook({
+              access_token: accessToken
+            });
             
-            try {
-              const res = await authService.loginWithFacebook({
-                access_token: accessToken
-              });
+            if (res.data.access && res.data.refresh) {
+              // Même logique que Google
+              localStorage.setItem('access_token', res.data.access);
+              localStorage.setItem('refresh_token', res.data.refresh);
               
-              if (res.data.access && res.data.refresh) {
-                handleSocialLoginSuccess(res.data, 'Facebook');
-              } else {
-                throw new Error('Réponse invalide du serveur');
+              if (res.data.email) {
+                localStorage.setItem('email', res.data.email);
               }
-            } catch (err) {
-              console.error('Erreur Facebook Sign-In:', err);
-              const errorMessage =
-                err.response?.data?.error ||
-                err.response?.data?.detail ||
-                'Échec de la connexion Facebook';
-              toast.error(errorMessage);
+
+              // 🔥 REDIRECTION PAR RÔLE
+              if (res.data.role === 'seller' || res.data.is_seller) {
+                navigate('/vendor/dashboard');
+                toast.success(`Connexion Facebook réussie! Bienvenue dans votre espace vendeur`);
+              } else {
+                navigate('/');
+                toast.success(`Connexion Facebook réussie!`);
+              }
+            } else {
+              throw new Error('Réponse invalide du serveur');
             }
-          } else {
-            toast.error('Connexion Facebook annulée');
+          } catch (err) {
+            console.error('❌ Erreur Facebook Sign-In:', err);
+            const errorMessage =
+              err.response?.data?.error ||
+              err.response?.data?.detail ||
+              'Échec de la connexion Facebook';
+            toast.error(errorMessage);
           }
-        },
-        { scope: 'email,public_profile' }
-      );
-    } catch (err) {
-      console.error('Erreur Facebook Sign-In:', err);
-      toast.error('Échec de la connexion Facebook');
-    }
-  };
+        } else {
+          toast.error('Connexion Facebook annulée');
+        }
+      },
+      { scope: 'email,public_profile' }
+    );
+  } catch (err) {
+    console.error('❌ Erreur Facebook Sign-In:', err);
+    toast.error('Échec de la connexion Facebook');
+  } finally {
+    setFacebookLoading(false);
+  }
+};
 
-  const handleAppleSuccess = async () => {
-    if (!window.AppleID) {
-      toast.error('SDK Apple non chargé');
-      return;
-    }
-    
-    try {
-      const response = await window.AppleID.auth.signIn();
-      const { id_token, user } = response.authorization;
-      const payload = { id_token };
-      
-      if (user && user.name) {
-        payload.first_name = user.name.firstName || '';
-        payload.last_name = user.name.lastName || '';
-      }
-
-      const res = await authService.loginWithApple(payload);
-      
-      if (res.data.access && res.data.refresh) {
-        handleSocialLoginSuccess(res.data, 'Apple');
-      } else {
-        throw new Error('Réponse invalide du serveur');
-      }
-    } catch (err) {
-      console.error('Erreur Apple Sign-In:', err);
-      const errorMessage =
-        err.response?.data?.error ||
-        err.response?.data?.detail ||
-        'Échec de la connexion Apple';
-      toast.error(errorMessage);
-    }
-  };
+  
 
   // Liste des indicatifs téléphoniques
   const COUNTRY_CHOICES = [
@@ -867,34 +915,27 @@ const Signup = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
-              <div className="social-btn flex items-center justify-center h-[42px]">
-                <GoogleLogin
-                  onSuccess={handleGoogleSuccess}
-                  onError={() => toast.error('Échec de la connexion Google')}
-                  shape="rectangular"
-                  theme="outline"
-                  size="medium"
-                  text="signup_with"
-                  width="300"
-                />
-              </div>
-              <button
-                type="button"
-                className="social-btn flex items-center justify-center py-2 px-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition transform hover:-translate-y-0.5 active:translate-y-0 h-[42px]"
-                onClick={handleFacebookSuccess}
-              >
-                <FaFacebookF className="text-blue-600 mr-2" />
-                <span className="text-sm font-medium text-gray-700">Facebook</span>
-              </button>
-              <button
-                type="button"
-                className="social-btn flex items-center justify-center py-2 px-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition transform hover:-translate-y-0.5 active:translate-y-0 h-[42px]"
-                onClick={handleAppleSuccess}
-              >
-                <FaApple className="text-gray-800 mr-2" />
-                <span className="text-sm font-medium text-gray-700">Apple</span>
-              </button>
+            <div className="grid grid-cols-2 gap-2">
+              
+             <CustomGoogleButton
+    onClick={handleGoogleLogin}
+    disabled={isSubmitting || googleLoading}
+    isLoading={googleLoading}
+  />
+  <button
+    type="button"
+    className="social-btn flex items-center justify-center py-2 px-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition transform hover:-translate-y-0.5 active:translate-y-0 h-[42px]"
+    onClick={handleFacebookSuccess}
+    disabled={isSubmitting || facebookLoading}
+  >
+    {facebookLoading ? (
+      <FaSpinner className="animate-spin mr-2 text-blue-600" />
+    ) : (
+      <FaFacebookF className="text-blue-600 mr-2" />
+    )}
+    <span className="text-sm font-medium text-gray-700">Facebook</span>
+  </button>
+             
             </div>
           </form>
         </div>

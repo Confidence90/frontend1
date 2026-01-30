@@ -23,6 +23,10 @@ export const API_URLS = {
     PROFILE: `${BASE_URL}/users/profile/`,
     GOOGLE_LOGIN: `${BASE_URL}/users/google/login/`,
     GITHUB_LOGIN: `${BASE_URL}/users/github-login/`,
+    CHANGE_PASSWORD: `${BASE_URL}/users/change-password/`,
+    DELETE_ACCOUNT: `${BASE_URL}/users/delete-account/`,
+    DEACTIVATE_ACCOUNT: `${BASE_URL}/users/deactivate-account/`,
+    REACTIVATE_ACCOUNT: `${BASE_URL}/users/reactivate-account/`,
   },
   
   // Categories
@@ -40,7 +44,7 @@ export const API_URLS = {
   // Orders
   ORDERS: {
     BASE: `${BASE_URL}/commandes/`,
-    MY_ORDERS: `${BASE_URL}/commandes/mes-commandes/`,
+    MY_ORDERS: `${BASE_URL}/commandes/mes/`,
   },
   
   // Payments

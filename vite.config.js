@@ -4,6 +4,7 @@ import path from 'path'
 
 export default defineConfig({
   server: {
+     // Active HTTPS
     host: '::',
     port: 5173
   },

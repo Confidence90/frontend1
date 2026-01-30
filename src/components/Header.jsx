@@ -88,7 +88,8 @@ function Header() {
   ];
 
   return (
-    <header className="bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg sticky top-0 z-50">
+    <header className="w-full bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg sticky top-0 z-50">
+
       {/* Top bar */}
       <div className="hidden sm:block w-full px-4 sm:px-6 lg:px-12">
         <div className="flex flex-col sm:flex-row justify-between items-center py-2 text-sm border-b border-white/20 gap-2">
