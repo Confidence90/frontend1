@@ -4,8 +4,9 @@ import { useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import axios from 'axios';
 import { z } from 'zod';
-import { Upload, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import heroBanner from '../assets/hero-banner.jpg';
+import { API_BASE_URL } from '@/config/api';
 
 // Schéma de validation MIS À JOUR
 const formSchema = z.object({
@@ -71,7 +72,7 @@ const AddListingForm = () => {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/categories');
+        const response = await axios.get(`${API_BASE_URL}/api/categories`);
         console.log('Categories API response:', response.data);
         const cats = Array.isArray(response.data) ? response.data : response.data.results;
         setCategories(cats || []);
@@ -105,7 +106,7 @@ const AddListingForm = () => {
       });
 
       const token = localStorage.getItem("access_token");
-      await axios.post("http://localhost:8000/api/listings/listings/", formData, {
+      await axios.post(`${API_BASE_URL}/api/listings/listings/`, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
           Authorization: token ? `Bearer ${token}` : undefined,
@@ -389,7 +390,7 @@ const AddListingForm = () => {
                           variant="destructive"
                         size="icon"
                         
-                          onClick={() => {
+                          onClick={(e) => {
                             e.stopPropagation();
                             const newImages = [...selectedImages];
                             newImages.splice(index, 1);

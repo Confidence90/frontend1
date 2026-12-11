@@ -1,5 +1,5 @@
 import './App.css';
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -7,11 +7,10 @@ import PrivateRoute from './assets/composant/PrivateRoute';
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { loadStripe } from '@stripe/stripe-js';
 import { Elements } from '@stripe/react-stripe-js';
 import React from 'react';
 
-const stripePromise = loadStripe('pk_test_51RGQ0tQPiTasEOUod0WgltXiSJ5jeLbiCN6xocqzjLWoJM3QuOfXZoSDiNZQlxdsIwdmjUvDMzXrBPO7AMPLfys500G6H0eUoW');
+import { stripePromise } from '@/config/keys';
 
 // Imports des composants
 import Index from "./pages/Index";
@@ -52,7 +51,7 @@ import VendorDashboard from "./pages/vendor/VendorDashboard";
 import VendorSetup from "./pages/vendor/VendorSetup";
 import PublishProduct from "./pages/vendor/PublishProduct";
 import ErrorBoundary from './components/ErrorBoundary';
-import { AuthProvider , useAuth} from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import { useAuthPersist } from './hooks/useAuthPersist';
 
 const queryClient = new QueryClient();

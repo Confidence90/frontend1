@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
+import { API_BASE_URL } from '@/config/api';
 
 const SelectAddress = ({ onNext, onBack, onAddNew }) => {
   const [selectedAddress, setSelectedAddress] = useState(null);
@@ -15,7 +16,7 @@ const SelectAddress = ({ onNext, onBack, onAddNew }) => {
     setIsLoading(true);
     try {
       const token = localStorage.getItem('access_token');
-      const response = await axios.get('http://localhost:8000/api/users/addresses/', {
+      const response = await axios.get(`${API_BASE_URL}/api/users/addresses/`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -61,7 +62,7 @@ const SelectAddress = ({ onNext, onBack, onAddNew }) => {
 
     try {
       const token = localStorage.getItem('access_token');
-      await axios.delete(`http://localhost:8000/api/users/addresses/${addressToDelete.id}/`, {
+      await axios.delete(`${API_BASE_URL}/api/users/addresses/${addressToDelete.id}/`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -93,7 +94,7 @@ const SelectAddress = ({ onNext, onBack, onAddNew }) => {
     try {
       const token = localStorage.getItem('access_token');
       await axios.post(
-        `http://localhost:8000/api/users/addresses/${addressId}/set-default/`,
+        `${API_BASE_URL}/api/users/addresses/${addressId}/set-default/`,
         {},
         {
           headers: {

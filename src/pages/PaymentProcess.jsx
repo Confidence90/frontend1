@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { loadStripe } from '@stripe/stripe-js';
 import { Elements } from '@stripe/react-stripe-js';
 import SelectPaymentMethod from './SelectPaymentMethod';
 import StripeCardForm from './StripeCardForm';
 import PaymentSuccess from './PaymentSuccess';
+import { API_BASE_URL } from '@/config/api';
 
-const stripePromise = loadStripe('pk_test_51RGQ0tQPiTasEOUoLzfyMSAFUH9UTCSSnna0ubGD8BvpMdx0iEMWFQvAwaTG9BklzfABbaoJK23bRn5cIhuLd0eo00UJ7az9t9');
+import { stripePromise } from '@/config/keys';
 
 const PaymentProcess = ({ 
   cartItems,
@@ -47,7 +47,7 @@ const PaymentProcess = ({
 
       console.log('📤 Données envoyées:', requestData);
       
-      const response = await fetch('http://localhost:8000/api/payments/', {
+      const response = await fetch(`${API_BASE_URL}/api/payments/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -113,7 +113,7 @@ const handleCardPaymentSuccess = useCallback(async (paymentIntent) => {
     
     try {
         // ✅ CONFIRMER LE PAIEMENT AU BACKEND POUR VIDER LE PANIER
-        const confirmResponse = await fetch('http://localhost:8000/api/payments/confirm/', {
+        const confirmResponse = await fetch(`${API_BASE_URL}/api/payments/confirm/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -563,7 +563,7 @@ const handleCardPaymentSuccess = useCallback(async (paymentIntent) => {
   return (
     <div>
       {/* Panel de debug en développement */}
-      {process.env.NODE_ENV === 'development' && (
+      {import.meta.env.DEV && (
         <div className="fixed bottom-4 right-4 bg-gray-800 text-white p-4 rounded-lg text-xs max-w-xs z-50">
           <div className="font-bold mb-2">DEBUG PaymentProcess</div>
           <div>Étape: <strong>{step}</strong></div>

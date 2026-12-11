@@ -1,24 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { 
-  Package, 
-  FolderOpen, 
-  Plus, 
-  Target, 
-  Megaphone, 
-  FileText, 
-  Store, 
-  User, 
-  Settings, 
-  LogOut, 
-  ChevronDown, 
-  ChevronRight,
-  Home,
-  Menu,
-  X
-} from 'lucide-react';
+import { Package, FolderOpen, Target, Megaphone, FileText, Store, User, Settings, LogOut, ChevronDown, ChevronRight, Home, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { API_BASE_URL } from '@/config/api';
 
 const VendorSidebar = () => {
   const location = useLocation();
@@ -51,7 +36,7 @@ const VendorSidebar = () => {
         console.log('🔍Vérification du profil du fournisseur avec un jeton :', token.substring(0, 20) + '...');
 
         // Vérifier si le profil vendeur existe
-        const profileResponse = await fetch('http://localhost:8000/api/users/vendor/profile/', {
+        const profileResponse = await fetch(`${API_BASE_URL}/api/users/vendor/profile/`, {
           headers: {
             'Authorization': `Bearer ${token}`,
             'Content-Type': 'application/json'
@@ -87,7 +72,7 @@ const VendorSidebar = () => {
     const fetchUserData = async () => {
       try {
         const token = localStorage.getItem('access_token');
-        const response = await fetch('http://localhost:8000/api/users/profile/', {
+        const response = await fetch(`${API_BASE_URL}/api/users/profile/`, {
           headers: {
             'Authorization': `Bearer ${token}`,
             'Content-Type': 'application/json'

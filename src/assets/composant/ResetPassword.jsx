@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { Lock, Eye, EyeOff } from 'lucide-react';
+import { API_BASE_URL } from '@/config/api';
 
 const ResetPassword = () => {
   const [searchParams] = useSearchParams();
@@ -33,7 +34,7 @@ const ResetPassword = () => {
 
       try {
         const response = await fetch(
-          `http://localhost:8000/api/users/password-reset-confirm/${uidb64}/${token}`
+          `${API_BASE_URL}/api/users/password-reset-confirm/${uidb64}/${token}`
         );
 
         const data = await response.json();
@@ -79,7 +80,7 @@ const ResetPassword = () => {
 
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:8000/api/users/set-new-password/', {
+      const response = await fetch(`${API_BASE_URL}/api/users/set-new-password/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

@@ -3,7 +3,6 @@ import HeroSection from '../components/HeroSection';
 import CategoryGrid from '../components/CategoryGrid';
 import ProductsSection from '../components/ProductsSection';
 import Footer from '../components/Footer';
-import { ToastContainer } from 'react-toastify';
 
 function Index() {
   return (

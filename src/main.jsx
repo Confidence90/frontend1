@@ -6,9 +6,10 @@ import { AuthProvider } from './context/AuthContext.jsx';
 
 
 import { GoogleOAuthProvider } from '@react-oauth/google';
+import { GOOGLE_CLIENT_ID } from '@/config/keys';
 import './index.css'; // ✅ obligatoire pour que Tailwind fonctionne
 
-const clientId = "210947493919-eto8beihurhug7b86ol6c1l5b1psrci9.apps.googleusercontent.com";
+const clientId = GOOGLE_CLIENT_ID;
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

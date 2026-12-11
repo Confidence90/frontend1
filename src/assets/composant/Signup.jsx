@@ -1,16 +1,16 @@
 import React, { useState, useEffect , useCallback} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { GoogleLogin } from '@react-oauth/google';
-import { FaEye, FaEyeSlash, FaCheck, FaShoppingBag, FaArrowRight, FaSpinner, FaStore, FaFacebookF, FaGoogle } from 'react-icons/fa';
+import { FaEye, FaEyeSlash, FaCheck, FaShoppingBag, FaArrowRight, FaSpinner, FaStore, FaFacebookF } from 'react-icons/fa';
 import CustomGoogleButton from '../../components/CustomGoogleButton'; 
 // Import des services centralisés
 import { authService } from '../../services/apiService';
+import { GOOGLE_CLIENT_ID } from '@/config/keys';
 
 
 const Signup = () => {
   const navigate = useNavigate();
-  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+  const clientId = GOOGLE_CLIENT_ID;
   const facebookAppId = import.meta.env.VITE_FACEBOOK_APP_ID;
   
   // Ajoutez ces états avec les autres useStates :

@@ -1,13 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
-import { 
-ArrowLeft, Heart, Share2, MapPin, Calendar, Eye, Star, 
-Wifi, Shield, Camera, MessageCircle, ChevronLeft, ChevronRight, Play,
-CheckCircle, Calculator, User, Award, Verified, CreditCard,
-Lock, Headphones, Store, Package,ShoppingCart 
-} from 'lucide-react';
+import { ArrowLeft, Heart, Share2, MapPin, Calendar, Eye, Star, Shield, MessageCircle, ChevronLeft, ChevronRight, CheckCircle, Calculator, User, Verified, CreditCard, Lock, Headphones, Store, Package, ShoppingCart } from 'lucide-react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify'; 
 import axios from 'axios';
+import { API_BASE_URL } from '@/config/api';
 
 const useCart = () => {
   const navigate = useNavigate();
@@ -24,7 +20,7 @@ const useCart = () => {
       console.log('🛒 Ajout au panier:', { listingId, quantity });
       
       const response = await axios.post(
-        'http://localhost:8000/api/paniers/panier/', 
+        `${API_BASE_URL}/api/paniers/panier/`, 
         {
           listing_id: listingId,
           quantity: quantity
@@ -85,7 +81,7 @@ function PropertyDetails() {
     const fetchProperty = async () => {
       try {
         setLoading(true);
-        const response = await fetch(`http://localhost:8000/api/listings/listings/${id}/`);
+        const response = await fetch(`${API_BASE_URL}/api/listings/listings/${id}/`);
         if (!response.ok) {
           throw new Error('Propriété non trouvée');
         }
@@ -656,7 +652,7 @@ const SimilarProperties = ({ currentId }) => {
   useEffect(() => {
     const fetchSimilarProperties = async () => {
       try {
-        const response = await fetch('http://localhost:8000/api/listings/listings/');
+        const response = await fetch(`${API_BASE_URL}/api/listings/listings/`);
         if (!response.ok) {
           throw new Error('Erreur réseau');
         }

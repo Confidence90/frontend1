@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { ArrowLeft, Mail } from 'lucide-react';
+import { API_BASE_URL } from '@/config/api';
 
 const ForgetPassword = () => {
   const [identifier, setIdentifier] = useState('');
@@ -23,7 +24,7 @@ const ForgetPassword = () => {
     setLoading(true);
     try {
       console.log('🌐 [Frontend] Envoi de la demande à: http://localhost:8000/api/users/password-reset/');
-      const response = await fetch('http://localhost:8000/api/users/password-reset/', {
+      const response = await fetch(`${API_BASE_URL}/api/users/password-reset/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

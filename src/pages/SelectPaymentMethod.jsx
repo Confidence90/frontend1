@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { toast } from 'react-toastify';
+import { API_BASE_URL } from '@/config/api';
 
 const SelectPaymentMethod = ({ 
   onComplete, 
@@ -21,7 +23,7 @@ const SelectPaymentMethod = ({
         setIsLoadingSummary(true);
         setSummaryError('');
         
-        const response = await fetch('http://localhost:8000/api/payments/summary/', {
+        const response = await fetch(`${API_BASE_URL}/api/payments/summary/`, {
           method: 'GET',
           headers: {
             'Authorization': `Bearer ${localStorage.getItem('access_token')}`,

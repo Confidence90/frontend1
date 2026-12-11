@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
+import { API_BASE_URL } from '@/config/api';
 
 const AddAddress = ({ onNext, onCancel, user }) => {
   const [formData, setFormData] = useState({
@@ -97,7 +98,7 @@ const AddAddress = ({ onNext, onCancel, user }) => {
 
       // Envoyer les données à l'API
       const response = await axios.post(
-        'http://localhost:8000/api/users/addresses/',
+        `${API_BASE_URL}/api/users/addresses/`,
         addressData,
         {
           headers: {

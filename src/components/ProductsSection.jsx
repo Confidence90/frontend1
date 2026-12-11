@@ -3,11 +3,9 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  Home, Building, Star, Heart, MapPin, Ruler, Bed, Bath,
-  ChevronLeft, ChevronRight
-} from 'lucide-react';
+import { Home, Building, Star, Heart, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Skeleton } from './ui/skeleton';
+import { API_BASE_URL } from '@/config/api';
 
 // Hook personnalisé pour les favoris
 const useFavorites = () => {
@@ -18,7 +16,7 @@ const useFavorites = () => {
       const token = localStorage.getItem("access_token");
       if (!token) return;
       try {
-        const res = await axios.get("http://localhost:8000/api/favorites/listings/", {
+        const res = await axios.get(`${API_BASE_URL}/api/favorites/listings/`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setFavorites(res.data.results.map(fav => fav.listing.id));
@@ -67,7 +65,7 @@ function ProductsSection() {
   useEffect(() => {
     const fetchProperties = async () => {
       try {
-        const response = await fetch('http://localhost:8000/api/listings/listings');
+        const response = await fetch(`${API_BASE_URL}/api/listings/listings`);
         if (!response.ok) {
           throw new Error('Network response was not ok');
         }
@@ -425,7 +423,7 @@ const PropertyCard = ({ property, isFavorite: initialIsFavorite, setFavorites, i
     try {
       if (isFavorite) {
         // Supprimer des favoris
-        await axios.delete(`http://localhost:8000/api/favorites/listings/remove/${property.id}/`, {
+        await axios.delete(`${API_BASE_URL}/api/favorites/listings/remove/${property.id}/`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setIsFavorite(false);
@@ -433,7 +431,7 @@ const PropertyCard = ({ property, isFavorite: initialIsFavorite, setFavorites, i
         toast.success('Annonce retirée des favoris');
       } else {
         // Ajouter aux favoris
-        await axios.post('http://localhost:8000/api/favorites/listings/add/', 
+        await axios.post(`${API_BASE_URL}/api/favorites/listings/add/`, 
           { listing_id: property.id },
           { headers: { Authorization: `Bearer ${token}` } }
         );

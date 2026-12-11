@@ -1,6 +1,7 @@
 // components/CustomGoogleButton.jsx - VERSION CORRIGÉE
 import React, { useEffect, useRef, useState } from 'react';
 import { FaGoogle, FaSpinner } from 'react-icons/fa';
+import { GOOGLE_CLIENT_ID } from '@/config/keys';
 
 const CustomGoogleButton = ({ onClick, disabled, isLoading }) => {
   const googleButtonRef = useRef(null);
@@ -9,11 +10,11 @@ const CustomGoogleButton = ({ onClick, disabled, isLoading }) => {
   useEffect(() => {
     const initializeGoogle = () => {
       try {
-        const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+        const clientId = GOOGLE_CLIENT_ID;
         
         if (!clientId) {
           console.error('❌ Google Client ID manquant');
-          console.log('VITE_GOOGLE_CLIENT_ID:', import.meta.env.VITE_GOOGLE_CLIENT_ID);
+          console.log('VITE_GOOGLE_CLIENT_ID:', GOOGLE_CLIENT_ID);
           return;
         }
 
@@ -151,7 +152,7 @@ const CustomGoogleButton = ({ onClick, disabled, isLoading }) => {
       />
       
       {/* Debug info */}
-      {process.env.NODE_ENV === 'development' && (
+      {import.meta.env.DEV && (
         <div className="mt-1 text-xs text-gray-500">
          
         </div>
