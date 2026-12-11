@@ -4,6 +4,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '@/config/api';
 
 const HeroSection = () => {
   const [userLocation, setUserLocation] = useState('');
@@ -26,7 +27,7 @@ const HeroSection = () => {
       const token = localStorage.getItem('access_token');
       if (!token) return;
 
-      const response = await axios.get('http://localhost:8000/api/users/profile/', {
+      const response = await axios.get(`${API_BASE_URL}/api/users/profile/`, {
         headers: {
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json'
@@ -45,7 +46,7 @@ const HeroSection = () => {
   // Récupérer les catégories
   const fetchCategories = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/categories/');
+      const response = await axios.get(`${API_BASE_URL}/api/categories/`);
       setCategories(response.data.results || response.data);
     } catch (error) {
       console.error('Erreur lors du chargement des catégories:', error);
@@ -55,7 +56,7 @@ const HeroSection = () => {
   // Récupérer les régions disponibles
   const fetchRegions = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/users/regions/');
+      const response = await axios.get(`${API_BASE_URL}/api/users/regions/`);
       setRegions(response.data);
     } catch (error) {
       // Si l'API n'existe pas, utiliser les régions par défaut

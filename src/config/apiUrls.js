@@ -1,14 +1,7 @@
-// Configuration pour les environnements de développement et production
-const getApiBaseUrl = () => {
-  // En développement
-  if (typeof window !== 'undefined' && window.location.hostname === 'localhost') {
-    return 'http://localhost:8000';
-  }
-  // En production - remplacez par votre URL de production
-  return 'https://votre-api-production.com';
-};
+// URLs de l'API, construites à partir de API_BASE_URL (VITE_API_URL).
+import { API_BASE_URL } from './api';
 
-const API_BASE_URL = getApiBaseUrl();
+
 const API_VERSION = 'api';
 
 const BASE_URL = `${API_BASE_URL}/${API_VERSION}`;
@@ -22,7 +15,6 @@ export const API_URLS = {
     REFRESH_TOKEN: `${BASE_URL}/users/refresh-token/`,
     PROFILE: `${BASE_URL}/users/profile/`,
     GOOGLE_LOGIN: `${BASE_URL}/users/google/login/`,
-    GITHUB_LOGIN: `${BASE_URL}/users/github-login/`,
     CHANGE_PASSWORD: `${BASE_URL}/users/change-password/`,
     DELETE_ACCOUNT: `${BASE_URL}/users/delete-account/`,
     DEACTIVATE_ACCOUNT: `${BASE_URL}/users/deactivate-account/`,
@@ -63,7 +55,7 @@ export const API_URLS = {
   DISCUSSIONS: {
     BASE: `${BASE_URL}/discussion/discussions/`,
     DETAIL: (discussionId) => `${BASE_URL}/discussion/discussions/${discussionId}/`,
-    MESSAGES: `${BASE_URL}/discussion/messages/`,
+    MESSAGES: `${BASE_URL}/discussion/send-message/`,
   },
   
   // Static files

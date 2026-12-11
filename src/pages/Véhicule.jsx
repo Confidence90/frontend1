@@ -12,6 +12,7 @@ import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Skeleton } from '../components/ui/skeleton';
+import { API_BASE_URL } from '@/config/api';
 
 const Véhicule = () => {
   const navigate = useNavigate();
@@ -29,9 +30,9 @@ const Véhicule = () => {
     const fetchCategoryData = async () => {
       try {
         const [categoryRes, propertiesRes] = await Promise.all([
-          axios.get('http://localhost:8000/api/categories/categories/Véhicule/'),
-          axios.get('http://localhost:8000/api/listings/listings/?category=Véhicule'),
-        axios.get('http://localhost:8000/api/listings/', {
+          axios.get(`${API_BASE_URL}/api/categories/categories/Véhicule/`),
+          axios.get(`${API_BASE_URL}/api/listings/listings/?category=Véhicule`),
+        axios.get(`${API_BASE_URL}/api/listings/`, {
             params: {
               category: 'Véhicule',
               status: 'active'  // Ajoutez ce paramètre si nécessaire

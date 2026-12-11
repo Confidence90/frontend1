@@ -5,6 +5,7 @@ import logo from '../assets/logo.jpg';
 import { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Input } from './ui/input';
+import { API_BASE_URL } from '@/config/api';
 
 function Header() {
   const [user, setUser] = useState(null);
@@ -24,7 +25,7 @@ function Header() {
         return;
       }
 
-      const response = await axios.get('http://localhost:8000/api/users/profile/', {
+      const response = await axios.get(`${API_BASE_URL}/api/users/profile/`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setUser(response.data);
@@ -51,7 +52,7 @@ function Header() {
     try {
       if (refreshToken) {
         await axios.post(
-          'http://localhost:8000/api/users/logout/',
+          `${API_BASE_URL}/api/users/logout/`,
           { refresh_token: refreshToken },
           { headers: { Authorization: `Bearer ${localStorage.getItem('access_token')}` } }
         );
@@ -188,7 +189,7 @@ function Header() {
                   <img
                     src={
                       user.avatar
-                        ? `http://localhost:8000${user.avatar}`
+                        ? `${API_BASE_URL}${user.avatar}`
                         : 'https://i.pravatar.cc/300'
                     }
                     alt="User avatar"

@@ -354,8 +354,9 @@ const handleDeactivateAccount = async () => {
     if (!newMessage.trim() || !selectedDiscussion) return;
 
     try {
+      // Le backend ajoute le message à une discussion existante via son identifiant.
       const payload = {
-        listing_id: selectedDiscussion.listing_id,
+        discussion_id: selectedDiscussion.id,
         content: newMessage
       };
 

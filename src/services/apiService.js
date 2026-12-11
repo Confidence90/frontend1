@@ -1,18 +1,12 @@
 // services/apiService.js - VERSION CORRIGÉE
 import axios from 'axios';
 import API_URLS from '../config/apiUrls';
+import { API_BASE_URL } from '@/config/api';
 
-// Détection de l'URL de base pour Axios
-const getBaseURL = () => {
-  if (typeof window !== 'undefined' && window.location.hostname === 'localhost') {
-    return 'http://localhost:8000';
-  }
-  return 'https://votre-api-production.com';
-};
 
 // Configuration Axios globale
 const apiClient = axios.create({
-  baseURL: getBaseURL(),
+  baseURL: API_BASE_URL,
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
@@ -32,11 +26,10 @@ apiClient.interceptors.request.use(
       '/api/users/register/',
       '/api/users/google/login/',
       '/api/users/facebook/login/',
-      '/api/users/github-login/',
       '/api/users/refresh-token/',
       '/api/users/verify-otp/',
-      '/api/users/reset-password/',
-      '/api/users/request-reset-password/',
+      '/api/users/password-reset/',
+      '/api/users/set-new-password/',
       '/api/categories/',
       '/api/listings/listings/',
       '/api/users/regions/',
@@ -76,7 +69,6 @@ apiClient.interceptors.request.use(
 export const authService = {
   login: (credentials) => apiClient.post(API_URLS.AUTH.LOGIN, credentials),
   loginWithGoogle: (data) => apiClient.post(API_URLS.AUTH.GOOGLE_LOGIN, data),  // ✅ Utilise API_URLS
-  loginWithGithub: (data) => apiClient.post(API_URLS.AUTH.GITHUB_LOGIN, data),
   register: (data) => apiClient.post(API_URLS.AUTH.REGISTER, data),
   loginWithFacebook: (data) => apiClient.post(API_URLS.AUTH.FACEBOOK_LOGIN, data),    
   getProfile: () => apiClient.get(API_URLS.AUTH.PROFILE),
@@ -109,7 +101,7 @@ export const cartService = {
 export const ordersService = {
   getMyOrders: () => apiClient.get('/api/commandes/mes/'),
   getMyOrdersAsBuyer: () => apiClient.get('/api/commandes/mes/'), // ou votre endpoint spécifique
-  getMyOrdersAsSeller: () => apiClient.get('/api/commandes/vendor/'), // pour les vendeurs
+  getMyOrdersAsSeller: () => apiClient.get('/api/commandes/vendor/orders/'), // pour les vendeurs
   createOrder: (data) => apiClient.post(API_URLS.ORDERS.BASE, data),
   getOrderDetail: (orderId) => apiClient.get(`${API_URLS.ORDERS.BASE}${orderId}/`),
 
@@ -126,16 +118,10 @@ export const reviewsService = {
   createListingReview: (listingId, data) => apiClient.post(`/api/reviews/listing/${listingId}/`, data),
   
   // Avis sur un vendeur
-  createUserReview: (userId, data) => apiClient.post('/api/reviews/user-review/', data),
+  createUserReview: (userId, data) => apiClient.post('/api/reviews/', { ...data, reviewed: userId, review_type: 'seller' }),
   
   // Récupérer les avis d'un utilisateur
   getUserReviews: (userId) => apiClient.get(`/api/reviews/user/${userId}/`),
-  
-  // Vérifier si l'utilisateur peut évaluer
-  canReviewUser: (userId) => apiClient.get(`/api/reviews/can-review/${userId}/`),
-  
-  // Récupérer les avis d'une annonce
-  getListingReviews: (listingId) => apiClient.get(`/api/reviews/listing/${listingId}/all/`),
   
   // Mettre à jour un avis existant
   updateReview: (reviewId, data) => apiClient.put(`/api/reviews/${reviewId}/`, data),

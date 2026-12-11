@@ -7,11 +7,10 @@ import PrivateRoute from './assets/composant/PrivateRoute';
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { loadStripe } from '@stripe/stripe-js';
 import { Elements } from '@stripe/react-stripe-js';
 import React from 'react';
 
-const stripePromise = loadStripe('pk_test_51RGQ0tQPiTasEOUod0WgltXiSJ5jeLbiCN6xocqzjLWoJM3QuOfXZoSDiNZQlxdsIwdmjUvDMzXrBPO7AMPLfys500G6H0eUoW');
+import { stripePromise } from '@/config/keys';
 
 // Imports des composants
 import Index from "./pages/Index";

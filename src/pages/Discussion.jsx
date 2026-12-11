@@ -13,6 +13,7 @@ import {
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { API_BASE_URL } from '@/config/api';
 
 const Discussion = () => {
   const { propertyId } = useParams();
@@ -39,7 +40,7 @@ const Discussion = () => {
         setLoading(true);
         
         // Charger les données de la propriété
-        const propertyResponse = await axios.get(`http://localhost:8000/api/listings/${propertyId}/`);
+        const propertyResponse = await axios.get(`${API_BASE_URL}/api/listings/listings/${propertyId}/`);
         const propertyData = propertyResponse.data;
         
         setProperty({
@@ -58,11 +59,11 @@ const Discussion = () => {
         // Charger les messages de la discussion
         try {
           // Essayer d'abord avec l'endpoint qui fonctionne dans le Profile
-          const discussionResponse = await axios.get(`http://localhost:8000/api/discussions/discussions/`);
+          const discussionResponse = await axios.get(`${API_BASE_URL}/api/discussion/discussions/`);
           
           // Filtrer les discussions pour trouver celle qui correspond à la propriété
           const discussions = discussionResponse.data.results || discussionResponse.data;
-          const discussion = discussions.find(d => d.listing.id.toString() === propertyId);
+          const discussion = discussions.find(d => d.listing?.id?.toString() === propertyId);
           
           if (discussion) {
             // Vérifier si la discussion a des messages
@@ -111,7 +112,7 @@ const Discussion = () => {
 
     try {
       // Essayer d'abord avec l'endpoint /api/messages/
-      const response = await axios.post('http://localhost:8000/api/discussion/messages/', {
+      const response = await axios.post(`${API_BASE_URL}/api/discussion/send-message/`, {
         listing_id: parseInt(propertyId),
         content: newMessage
       });
@@ -136,7 +137,7 @@ const Discussion = () => {
       // Si le premier endpoint échoue, essayer avec /api/send-message/
       if (error.response?.status === 404) {
         try {
-          const response = await axios.post('http://localhost:8000/api/discussion/send-message/', {
+          const response = await axios.post(`${API_BASE_URL}/api/discussion/send-message/`, {
             listing_id: parseInt(propertyId),
             content: newMessage
           });

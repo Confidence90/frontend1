@@ -6,11 +6,12 @@ import { FaEye, FaEyeSlash, FaCheck, FaShoppingBag, FaArrowRight, FaSpinner, FaS
 import CustomGoogleButton from '../../components/CustomGoogleButton'; 
 // Import des services centralisés
 import { authService } from '../../services/apiService';
+import { GOOGLE_CLIENT_ID } from '@/config/keys';
 
 
 const Signup = () => {
   const navigate = useNavigate();
-  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+  const clientId = GOOGLE_CLIENT_ID;
   const facebookAppId = import.meta.env.VITE_FACEBOOK_APP_ID;
   
   // Ajoutez ces états avec les autres useStates :

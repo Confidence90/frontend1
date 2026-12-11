@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { API_BASE_URL } from '@/config/api';
 
 
 const VerifyEmail = () => {
@@ -64,7 +65,7 @@ const VerifyEmail = () => {
     
     try {
       const response = await axios.post(
-        'http://localhost:8000/api/users/verify-otp/',
+        `${API_BASE_URL}/api/users/verify-otp/`,
         { email, otp },
         { headers: { 'Content-Type': 'application/json' } }
       );
@@ -123,7 +124,7 @@ const VerifyEmail = () => {
 
     try {
       const resendRes = await axios.post(
-        'http://127.0.0.1:8000/api/users/resend-otp/', 
+        `${API_BASE_URL}/api/users/resend-otp/`, 
         {email},
         {
           headers: {

@@ -13,6 +13,7 @@ import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Skeleton } from '../components/ui/skeleton';
+import { API_BASE_URL } from '@/config/api';
 
 const Enfants = () => {
   const navigate = useNavigate();
@@ -33,7 +34,7 @@ useEffect(() => {
         setError(null);
 
         // Appel séparé pour mieux gérer les erreurs
-        const categoryRes = await axios.get('http://localhost:8000/api/categories/categories/Enfants/');
+        const categoryRes = await axios.get(`${API_BASE_URL}/api/categories/categories/Enfants/`);
         
         console.log("Données catégorie:", categoryRes.data);
         console.log("Sous-catégories:", categoryRes.data.subcategories);
@@ -47,7 +48,7 @@ useEffect(() => {
 
         // Récupérer les propriétés
         try {
-          const propertiesRes = await axios.get('http://localhost:8000/api/listings/listings/?category=Enfants');
+          const propertiesRes = await axios.get(`${API_BASE_URL}/api/listings/listings/?category=Enfants`);
           console.log("Données propriétés:", propertiesRes.data);
 
           // Transformer les données de l'API pour correspondre à notre structure

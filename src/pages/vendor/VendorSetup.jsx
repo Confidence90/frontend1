@@ -11,6 +11,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Upload, Flag } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom'; // 
 import { toast } from 'react-toastify';
+import { API_BASE_URL } from '@/config/api';
 
 const VendorSetup = () => {
   const [currentStep, setCurrentStep] = useState('boutique');
@@ -64,7 +65,7 @@ const VendorSetup = () => {
     const fetchUserData = async () => {
       try {
         const token = localStorage.getItem('access_token');
-        const response = await fetch('http://localhost:8000/api/users/profile/', {
+        const response = await fetch(`${API_BASE_URL}/api/users/profile/`, {
           headers: {
             'Authorization': `Bearer ${token}`,
             'Content-Type': 'application/json'
@@ -132,7 +133,7 @@ const VendorSetup = () => {
         vendor_type: formData.vendor_type,
       };
       
-      const response = await fetch('http://localhost:8000/api/vendor/profile/', {
+      const response = await fetch(`${API_BASE_URL}/api/users/vendor/profile/`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,

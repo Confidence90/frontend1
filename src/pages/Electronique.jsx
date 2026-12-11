@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Skeleton } from '../components/ui/skeleton';
+import { API_BASE_URL } from '@/config/api';
 
 const Electronique = () => {
   const navigate = useNavigate();
@@ -27,9 +28,9 @@ const Electronique = () => {
     const fetchCategoryData = async () => {
       try {
         const [categoryRes, propertiesRes] = await Promise.all([
-          axios.get('http://localhost:8000/api/categories/categories/Electronique/'),
-          axios.get('http://localhost:8000/api/listings/listings/?category=Electronique'),
-        axios.get('http://localhost:8000/api/listings/', {
+          axios.get(`${API_BASE_URL}/api/categories/categories/Electronique/`),
+          axios.get(`${API_BASE_URL}/api/listings/listings/?category=Electronique`),
+        axios.get(`${API_BASE_URL}/api/listings/`, {
             params: {
               category: 'Electronique',
               status: 'active'  // Ajoutez ce paramètre si nécessaire

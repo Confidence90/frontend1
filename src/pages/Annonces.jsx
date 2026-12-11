@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useSearchParams, Link, useNavigate } from 'react-router-dom';
 import { Star, Heart, MapPin } from 'lucide-react';
 import { toast } from 'react-toastify';
+import { API_BASE_URL } from '@/config/api';
 
 const Annonces = () => {
   const [searchParams] = useSearchParams();
@@ -25,7 +26,7 @@ const Annonces = () => {
       const token = localStorage.getItem("access_token");
       if (!token) return;
       try {
-        const res = await axios.get("http://localhost:8000/api/favorites/listings/", {
+        const res = await axios.get(`${API_BASE_URL}/api/favorites/listings/`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setFavorites(res.data.results.map(fav => fav.listing.id));
@@ -50,7 +51,7 @@ const Annonces = () => {
         if (priceMin) params.price_min = priceMin;
         if (priceMax) params.price_max = priceMax;
 
-        const response = await axios.get('http://localhost:8000/api/listings/listings/', {
+        const response = await axios.get(`${API_BASE_URL}/api/listings/listings/`, {
           params: params
         });
         
@@ -95,14 +96,14 @@ const Annonces = () => {
     try {
       if (favorites.includes(propertyId)) {
         // Supprimer des favoris
-        await axios.delete(`http://localhost:8000/api/favorites/listings/remove/${propertyId}/`, {
+        await axios.delete(`${API_BASE_URL}/api/favorites/listings/remove/${propertyId}/`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setFavorites(prev => prev.filter(id => id !== propertyId));
         toast.success('Annonce retirée des favoris');
       } else {
         // Ajouter aux favoris
-        await axios.post('http://localhost:8000/api/favorites/listings/add/', 
+        await axios.post(`${API_BASE_URL}/api/favorites/listings/add/`, 
           { listing_id: propertyId },
           { headers: { Authorization: `Bearer ${token}` } }
         );

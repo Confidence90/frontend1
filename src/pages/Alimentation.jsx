@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Skeleton } from '../components/ui/skeleton';
+import { API_BASE_URL } from '@/config/api';
 
 const Alimentation = () => {
   const navigate = useNavigate();
@@ -27,9 +28,9 @@ const Alimentation = () => {
     const fetchCategoryData = async () => {
       try {
         const [categoryRes, propertiesRes] = await Promise.all([
-          axios.get('http://localhost:8000/api/categories/categories/Alimentation/'),
-          axios.get('http://localhost:8000/api/listings/listings/?category=Alimentation'),
-        axios.get('http://localhost:8000/api/listings/', {
+          axios.get(`${API_BASE_URL}/api/categories/categories/Alimentation/`),
+          axios.get(`${API_BASE_URL}/api/listings/listings/?category=Alimentation`),
+        axios.get(`${API_BASE_URL}/api/listings/`, {
             params: {
               category: 'Alimentation',
               status: 'active'  // Ajoutez ce paramètre si nécessaire
