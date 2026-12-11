@@ -1,22 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { 
-  Package, 
-  FolderOpen, 
-  Plus, 
-  Target, 
-  Megaphone, 
-  FileText, 
-  Store, 
-  User, 
-  Settings, 
-  LogOut, 
-  ChevronDown, 
-  ChevronRight,
-  Home,
-  Menu,
-  X
-} from 'lucide-react';
+import { Package, FolderOpen, Target, Megaphone, FileText, Store, User, Settings, LogOut, ChevronDown, ChevronRight, Home, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { API_BASE_URL } from '@/config/api';

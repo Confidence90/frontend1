@@ -152,7 +152,7 @@ const CustomGoogleButton = ({ onClick, disabled, isLoading }) => {
       />
       
       {/* Debug info */}
-      {process.env.NODE_ENV === 'development' && (
+      {import.meta.env.DEV && (
         <div className="mt-1 text-xs text-gray-500">
          
         </div>

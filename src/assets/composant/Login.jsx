@@ -4,7 +4,6 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { FaFacebook, FaSpinner, FaArrowRight } from 'react-icons/fa';
 import CustomGoogleButton from '../../components/CustomGoogleButton'; // Importez le composant
-import DebugApiConfig from '../../components/DebugApiConfig';
 import { facebookService } from '../../services/facebookService';
 // Import des services centralisés
 import { authService } from '../../services/apiService';
@@ -335,7 +334,7 @@ const handleGoogleLogin = useCallback(async (response) => {
           )}
           
           {/* Debug info optionnel */}
-          {process.env.NODE_ENV === 'development' && (
+          {import.meta.env.DEV && (
             <div className="mb-4 p-2 bg-blue-50 border border-blue-100 text-blue-700 text-xs rounded text-center">
               Google Client ID: {GOOGLE_CLIENT_ID ? '✓ Configuré' : '✗ Manquant'}
             </div>

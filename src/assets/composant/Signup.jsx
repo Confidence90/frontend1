@@ -1,8 +1,7 @@
 import React, { useState, useEffect , useCallback} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { GoogleLogin } from '@react-oauth/google';
-import { FaEye, FaEyeSlash, FaCheck, FaShoppingBag, FaArrowRight, FaSpinner, FaStore, FaFacebookF, FaGoogle } from 'react-icons/fa';
+import { FaEye, FaEyeSlash, FaCheck, FaShoppingBag, FaArrowRight, FaSpinner, FaStore, FaFacebookF } from 'react-icons/fa';
 import CustomGoogleButton from '../../components/CustomGoogleButton'; 
 // Import des services centralisés
 import { authService } from '../../services/apiService';

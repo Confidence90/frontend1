@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import axios from 'axios';
-import { useSearchParams, Link, useNavigate } from 'react-router-dom';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import { Star, Heart, MapPin } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { API_BASE_URL } from '@/config/api';

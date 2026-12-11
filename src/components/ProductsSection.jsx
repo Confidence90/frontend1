@@ -3,10 +3,7 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  Home, Building, Star, Heart, MapPin, Ruler, Bed, Bath,
-  ChevronLeft, ChevronRight
-} from 'lucide-react';
+import { Home, Building, Star, Heart, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Skeleton } from './ui/skeleton';
 import { API_BASE_URL } from '@/config/api';
 

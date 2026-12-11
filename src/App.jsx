@@ -1,5 +1,5 @@
 import './App.css';
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -51,7 +51,7 @@ import VendorDashboard from "./pages/vendor/VendorDashboard";
 import VendorSetup from "./pages/vendor/VendorSetup";
 import PublishProduct from "./pages/vendor/PublishProduct";
 import ErrorBoundary from './components/ErrorBoundary';
-import { AuthProvider , useAuth} from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import { useAuthPersist } from './hooks/useAuthPersist';
 
 const queryClient = new QueryClient();

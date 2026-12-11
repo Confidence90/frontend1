@@ -1,10 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { 
-ArrowLeft, Heart, Share2, MapPin, Calendar, Eye, Star, 
-Wifi, Shield, Camera, MessageCircle, ChevronLeft, ChevronRight, Play,
-CheckCircle, Calculator, User, Award, Verified, CreditCard,
-Lock, Headphones, Store, Package,ShoppingCart 
-} from 'lucide-react';
+import { ArrowLeft, Heart, Share2, MapPin, Calendar, Eye, Star, Shield, MessageCircle, ChevronLeft, ChevronRight, CheckCircle, Calculator, User, Verified, CreditCard, Lock, Headphones, Store, Package, ShoppingCart } from 'lucide-react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify'; 
 import axios from 'axios';

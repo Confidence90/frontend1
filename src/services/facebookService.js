@@ -1,3 +1,4 @@
+/* global FB */
 // services/facebookService.js
 export const facebookService = {
   // Initialiser le SDK Facebook

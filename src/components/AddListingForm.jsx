@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import axios from 'axios';
 import { z } from 'zod';
-import { Upload, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import heroBanner from '../assets/hero-banner.jpg';
 import { API_BASE_URL } from '@/config/api';
 
@@ -390,7 +390,7 @@ const AddListingForm = () => {
                           variant="destructive"
                         size="icon"
                         
-                          onClick={() => {
+                          onClick={(e) => {
                             e.stopPropagation();
                             const newImages = [...selectedImages];
                             newImages.splice(index, 1);

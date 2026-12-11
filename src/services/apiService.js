@@ -76,7 +76,6 @@ export const authService = {
     headers: { 'Content-Type': 'multipart/form-data' }
   }),
   refreshToken: (data) => apiClient.post(API_URLS.AUTH.REFRESH_TOKEN, data),
-   changePassword: (data) => apiClient.post(`${BASE_URL}/users/change-password/`, data),
   changePassword: (data) => apiClient.post(API_URLS.AUTH.CHANGE_PASSWORD, data),
   deleteAccount: (data) => apiClient.post(API_URLS.AUTH.DELETE_ACCOUNT, data),
   deactivateAccount: (data) => apiClient.post(API_URLS.AUTH.DEACTIVATE_ACCOUNT, data),
