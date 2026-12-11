@@ -1,5 +1,14 @@
 import { getImageUrl } from '@/components/profile/helpers';
 
+// Côté backend, une discussion relie l'utilisateur à un administrateur
+// (support) : elle porte un titre et `other_participant`, pas d'annonce.
+const otherName = (discussion) =>
+  discussion?.other_participant?.is_staff || discussion?.other_participant?.is_superuser
+    ? 'Support E-Sugu'
+    : discussion?.other_participant?.username || 'Support E-Sugu';
+const discussionTitle = (discussion) => discussion?.title || 'Discussion';
+const senderId = (message) => message.sender?.id ?? message.sender;
+
 export default function MessagesTab({ discussions, fetchMessages, isLoadingDiscussions, isLoadingMessages, messages, messagesEndRef, newMessage, selectedDiscussion, sendMessage, setNewMessage, setSelectedDiscussion, user }) {
   return (
     <div className="p-6">
@@ -22,21 +31,12 @@ export default function MessagesTab({ discussions, fetchMessages, isLoadingDiscu
                 <i className="fas fa-arrow-left"></i>
               </button>
               <div>
-                <h4 className="font-bold">{selectedDiscussion.listing_title}</h4>
+                <h4 className="font-bold">{discussionTitle(selectedDiscussion)}</h4>
                 <p className="text-gray-600 text-sm">
-                  Discussion avec {user.id === selectedDiscussion.buyer.id ? 
-                  selectedDiscussion.seller.username : selectedDiscussion.buyer.username}
+                  Discussion avec {otherName(selectedDiscussion)}
                 </p>
               </div>
             </div>
-            <img 
-              src={getImageUrl(selectedDiscussion.listing_images?.[0]?.image)}
-              alt={selectedDiscussion.listing_title}
-              className="w-16 h-16 object-cover rounded"
-              onError={(e) => {
-                e.target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI0VFRUVFRSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkeT0iLjM1ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM5OTk5OTkiPjE1MHgxNTA8L3RleHQ+PC9zdmc+';
-              }}
-            />
           </div>
           
           {/* Messages */}
@@ -47,7 +47,7 @@ export default function MessagesTab({ discussions, fetchMessages, isLoadingDiscu
               </div>
             ) : messages.length > 0 ? (
               messages.map((message) => {
-                const isOwn = message.sender.id === user?.id;
+                const isOwn = senderId(message) === user?.id;
                 return (
                   <div 
                     key={message.id} 
@@ -57,9 +57,7 @@ export default function MessagesTab({ discussions, fetchMessages, isLoadingDiscu
                       {!isOwn && (
                         <div className="h-6 w-6 rounded-full overflow-hidden bg-gray-200 flex-shrink-0">
                           <img 
-                            src={selectedDiscussion.buyer.id === user?.id ? 
-                              getImageUrl(selectedDiscussion.seller.avatar, 'avatar') : 
-                              getImageUrl(selectedDiscussion.buyer.avatar, 'avatar')} 
+                            src={getImageUrl(selectedDiscussion.other_participant?.avatar, 'avatar')}
                             alt="Avatar"
                             className="h-full w-full object-cover"
                             onError={(e) => {
@@ -137,10 +135,9 @@ export default function MessagesTab({ discussions, fetchMessages, isLoadingDiscu
                 >
                   <div className="flex justify-between items-start">
                     <div className="flex-1">
-                      <h4 className="font-medium">{discussion.listing_title}</h4>
+                      <h4 className="font-medium">{discussionTitle(discussion)}</h4>
                       <p className="text-gray-600 text-sm">
-                        Avec {user.id === discussion.buyer.id ? 
-                        discussion.seller.username : discussion.buyer.username}
+                        Avec {otherName(discussion)}
                       </p>
                       {discussion.messages && discussion.messages.length > 0 && (
                         <p className="text-gray-500 text-sm mt-2 truncate">
@@ -152,9 +149,9 @@ export default function MessagesTab({ discussions, fetchMessages, isLoadingDiscu
                       <p className="text-xs text-gray-500">
                         {new Date(discussion.created_at).toLocaleDateString()}
                       </p>
-                      {discussion.messages && discussion.messages.some(m => !m.is_read && m.sender !== user.id) && (
+                      {discussion.unread_count > 0 && (
                         <span className="inline-block mt-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                          {discussion.messages.filter(m => !m.is_read && m.sender !== user.id).length}
+                          {discussion.unread_count}
                         </span>
                       )}
                     </div>
